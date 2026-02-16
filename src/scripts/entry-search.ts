@@ -32,7 +32,6 @@ if (searchRoot) {
     : [];
 
   // Store reference to the container that holds the archive sections
-  const archiveContainer = sections[0]?.parentElement || document.querySelector('.list') || statusEl?.parentElement;
 
   // Store original pagination
   const pagination = document.querySelector<HTMLElement>('.pagination');
