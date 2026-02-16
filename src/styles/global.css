@@ -163,7 +163,7 @@ body {
   padding: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: "Noto Serif SC", ui-serif, Georgia, "Times New Roman", "Songti SC", serif;
+  font-family: inherit;
   line-height: 1.75;
   font-size: 16px;
 }
@@ -174,7 +174,7 @@ time,
 .archive-date,
 .bit-meta,
 .meta-line {
-  font-family: "LXGW WenKai Lite", "Kaiti SC", "STKaiti", serif;
+  font-family: inherit;
 }
 
 .page-subtitle,
@@ -186,7 +186,7 @@ time,
 .prose blockquote p,
 cite,
 q {
-  font-family: "LXGW WenKai Lite", "Kaiti SC", "STKaiti", serif;
+  font-family: inherit;
 }
 
 pre,
@@ -299,11 +299,11 @@ hr {
 }
 
 .intro--serif {
-  font-family: "Noto Serif SC", ui-serif, Georgia, "Times New Roman", "Songti SC", serif;
+  font-family: inherit;
 }
 
 .intro--serif a {
-  font-family: "LXGW WenKai Lite", "Kaiti SC", "STKaiti", serif;
+  font-family: inherit;
 }
 
 .section-title {
@@ -332,7 +332,7 @@ hr {
 
 .about-intro-line {
   margin: 30px 0 0;
-  font-family: "LXGW WenKai Lite", "Kaiti SC", "STKaiti", serif;
+  font-family: inherit;
 }
 
 .about-section-title {
@@ -367,7 +367,7 @@ hr {
   font-size: 16px;
   line-height: 1.75;
   font-weight: 400;
-  font-family: "LXGW WenKai Lite", "Kaiti SC", "STKaiti", serif;
+  font-family: inherit;
 }
 
 .qa-icon {
@@ -389,7 +389,7 @@ hr {
   color: var(--muted);
   font-size: 16px;
   line-height: 1.75;
-  font-family: "LXGW WenKai Lite", "Kaiti SC", "STKaiti", serif;
+  font-family: inherit;
 }
 
 .contact-block {
@@ -401,7 +401,7 @@ hr {
   color: var(--text);
   font-size: 16px;
   line-height: 1.75;
-  font-family: "LXGW WenKai Lite", "Kaiti SC", "STKaiti", serif;
+  font-family: inherit;
 }
 
 .contact-list {
@@ -421,7 +421,7 @@ hr {
   color: var(--text);
   font-size: 16px;
   line-height: 1.75;
-  font-family: "LXGW WenKai Lite", "Kaiti SC", "STKaiti", serif;
+  font-family: inherit;
 }
 
 .contact-link-head {

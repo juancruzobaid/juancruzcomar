@@ -22,7 +22,7 @@ const applyTheme = (theme: string) => {
   const dark = theme === 'dark';
   if (themeBtn) {
     themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
-    const label = dark ? '浅色模式' : '夜间模式';
+    const label = dark ? 'Modo claro' : 'Modo oscuro';
     themeBtn.setAttribute('aria-label', label);
     themeBtn.setAttribute('title', label);
   }
@@ -48,12 +48,12 @@ const setReaderDisabled = (disabled: boolean) => {
   readerBtn.setAttribute('aria-pressed', 'false');
   readerBtn.setAttribute('aria-disabled', disabled ? 'true' : 'false');
   if (disabled) {
-    readerBtn.setAttribute('title', '阅读模式（仅文章/小记页可用）');
-    readerBtn.setAttribute('aria-label', '阅读模式（仅文章/小记页可用）');
+    readerBtn.setAttribute('title', 'Modo lectura (solo en artículos)');
+    readerBtn.setAttribute('aria-label', 'Modo lectura (solo en artículos)');
     readerBtn.tabIndex = -1;
   } else {
-    readerBtn.setAttribute('title', '阅读模式');
-    readerBtn.setAttribute('aria-label', '阅读模式');
+    readerBtn.setAttribute('title', 'Modo lectura');
+    readerBtn.setAttribute('aria-label', 'Modo lectura');
     readerBtn.tabIndex = 0;
   }
 };
@@ -69,8 +69,8 @@ const applyReader = (on: boolean) => {
     readerBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
   }
   if (readerExit) {
-    readerExit.setAttribute('aria-label', '退出阅读');
-    readerExit.setAttribute('title', '退出阅读');
+    readerExit.setAttribute('aria-label', 'Salir de lectura');
+    readerExit.setAttribute('title', 'Salir de lectura');
   }
   setVisible(readerExit as HTMLElement | null, on);
   updateFloating();

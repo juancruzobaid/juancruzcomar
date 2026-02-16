@@ -18,11 +18,11 @@ const prevHref = null;
 const nextHref = currentPage < totalPages ? withBase(`/archive/page/${currentPage + 1}/`) : null;
 ---
 
-<BaseLayout title="归档">
+<BaseLayout title="Archivo">
   <div class="page-header page-header--with-search">
     <div class="page-heading">
-      <h1 class="page-title">归档</h1>
-      <span class="page-subtitle">共 {archiveItems.length} 篇内容 · <a href={withBase('/archive/rss.xml')}>RSS</a></span>
+      <h1 class="page-title">Archivo</h1>
+      <span class="page-subtitle">{archiveItems.length} artículos · <a href={withBase('/archive/rss.xml')}>RSS</a></span>
     </div>
     <div class="page-actions">
       <div
@@ -35,17 +35,17 @@ const nextHref = currentPage < totalPages ? withBase(`/archive/page/${currentPag
           <input
             data-entry-search-input
             type="search"
-            placeholder="搜索：标题 / 摘要 / 标签"
+            placeholder="Buscar: título / extracto / etiqueta"
             autocomplete="off"
-            aria-label="搜索归档"
+            aria-label="Buscar en archivo"
           />
         </div>
         <button
           class="entry-search-toggle"
           data-entry-search-toggle
           type="button"
-          aria-label="搜索归档"
-          title="搜索"
+          aria-label="Buscar en archivo"
+          title="Buscar"
           aria-expanded="false"
         >
           <Icon name="search" class="icon" />
@@ -85,13 +85,13 @@ const nextHref = currentPage < totalPages ? withBase(`/archive/page/${currentPag
   ))}
 
   {showPagination && (
-    <nav class="pagination" aria-label="归档分页">
+    <nav class="pagination" aria-label="Paginación del archivo">
       <div class="pagination__inner">
         {prevHref ? (
-          <a class="pagination__link" rel="prev" href={prevHref}>上一页</a>
+          <a class="pagination__link" rel="prev" href={prevHref}>Anterior</a>
         ) : null}
         {nextHref ? (
-          <a class="pagination__link pagination__link--next" rel="next" href={nextHref}>下一页</a>
+          <a class="pagination__link pagination__link--next" rel="next" href={nextHref}>Siguiente</a>
         ) : null}
       </div>
     </nav>

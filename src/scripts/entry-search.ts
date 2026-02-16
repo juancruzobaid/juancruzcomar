@@ -10,9 +10,7 @@ type IndexItem = {
 };
 
 const searchRoot = document.querySelector<HTMLElement>('[data-entry-search]');
-if (!searchRoot) {
-  // Current page does not use entry search.
-} else {
+if (searchRoot) {
   const input = searchRoot.querySelector<HTMLInputElement>('[data-entry-search-input]');
   const toggleBtn = searchRoot.querySelector<HTMLButtonElement>('[data-entry-search-toggle]');
   const panel = searchRoot.querySelector<HTMLElement>('[data-entry-search-panel]');
@@ -32,6 +30,15 @@ if (!searchRoot) {
   const sections = sectionSelector
     ? Array.from(document.querySelectorAll<HTMLElement>(sectionSelector))
     : [];
+
+  // Store reference to the container that holds the archive sections
+  const archiveContainer = sections[0]?.parentElement || document.querySelector('.list') || statusEl?.parentElement;
+
+  // Store original pagination
+  const pagination = document.querySelector<HTMLElement>('.pagination');
+
+  let injectedContainer: HTMLElement | null = null;
+  let isTagFiltered = false;
 
   const setStatus = (text: string) => {
     if (!statusEl) return;
@@ -79,7 +86,7 @@ if (!searchRoot) {
 
   const setDegradedMode = () => {
     if (input) {
-      input.placeholder = '索引加载失败';
+      input.placeholder = 'Error al cargar el índice';
       input.disabled = true;
       input.setAttribute('aria-disabled', 'true');
     }
@@ -87,7 +94,7 @@ if (!searchRoot) {
       toggleBtn.disabled = true;
       toggleBtn.setAttribute('aria-disabled', 'true');
     }
-    setStatus('索引加载失败，已禁用搜索');
+    setStatus('Error al cargar el índice, búsqueda deshabilitada');
     showAll();
     syncSections(false);
   };
@@ -97,7 +104,7 @@ if (!searchRoot) {
     if (indexCache) return indexCache;
     if (indexFailed) return null;
     if (!indexPromise) {
-      setStatus('正在加载索引...');
+      setStatus('Cargando índice...');
       indexPromise = fetch(indexUrl)
         .then((r) => {
           if (!r.ok) throw new Error('index fetch failed');
@@ -119,14 +126,180 @@ if (!searchRoot) {
     return indexPromise;
   };
 
+  const formatDate = (dateStr: string | null): string => {
+    if (!dateStr) return '';
+    const d = new Date(dateStr);
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${mm}-${dd}`;
+  };
+
+  const formatDateFull = (dateStr: string | null): string => {
+    if (!dateStr) return '';
+    return dateStr.slice(0, 10);
+  };
+
+  const showOriginalContent = () => {
+    // Remove injected results
+    if (injectedContainer) {
+      injectedContainer.remove();
+      injectedContainer = null;
+    }
+    // Show original sections
+    for (const section of sections) {
+      (section as HTMLElement).style.display = '';
+      section.hidden = false;
+    }
+    // Show pagination
+    if (pagination) pagination.style.display = '';
+    isTagFiltered = false;
+  };
+
+  const hideOriginalContent = () => {
+    for (const section of sections) {
+      (section as HTMLElement).style.display = 'none';
+    }
+    if (pagination) pagination.style.display = 'none';
+  };
+
+  // Render all matching results from JSON index grouped by year
+  const renderTagResults = (matchedItems: IndexItem[], tag: string) => {
+    hideOriginalContent();
+
+    if (injectedContainer) {
+      injectedContainer.remove();
+    }
+
+    injectedContainer = document.createElement('div');
+    injectedContainer.className = 'tag-results';
+
+    // Group by year
+    const byYear = new Map<number, IndexItem[]>();
+    for (const item of matchedItems) {
+      const year = item.date ? new Date(item.date).getFullYear() : 0;
+      if (!byYear.has(year)) byYear.set(year, []);
+      byYear.get(year)!.push(item);
+    }
+
+    // Sort years descending
+    const years = Array.from(byYear.keys()).sort((a, b) => b - a);
+
+    for (const year of years) {
+      const yearItems = byYear.get(year)!;
+      const section = document.createElement('section');
+
+      const h2 = document.createElement('h2');
+      h2.className = 'archive-year';
+      h2.textContent = String(year);
+      section.appendChild(h2);
+
+      const list = document.createElement('div');
+      list.className = 'archive-list';
+
+      for (const item of yearItems) {
+        const row = document.createElement('div');
+        row.className = 'archive-row';
+
+        const titleDiv = document.createElement('div');
+        titleDiv.className = 'archive-title';
+        const a = document.createElement('a');
+        a.href = withBase(`/archive/${item.slug}/`);
+        a.textContent = item.title;
+        titleDiv.appendChild(a);
+
+        const metaDiv = document.createElement('div');
+        metaDiv.className = 'archive-meta';
+
+        const dateDiv = document.createElement('div');
+        dateDiv.className = 'archive-date';
+        const dateMd = document.createElement('span');
+        dateMd.className = 'archive-date-md';
+        dateMd.textContent = formatDate(item.date);
+        const dateFull = document.createElement('span');
+        dateFull.className = 'archive-date-full';
+        dateFull.textContent = formatDateFull(item.date);
+        dateDiv.appendChild(dateMd);
+        dateDiv.appendChild(dateFull);
+        metaDiv.appendChild(dateDiv);
+
+        const itemTag = item.tags?.[0];
+        if (itemTag) {
+          const tagDiv = document.createElement('div');
+          tagDiv.className = 'archive-tag';
+          tagDiv.textContent = `#${itemTag}`;
+          metaDiv.appendChild(tagDiv);
+        }
+
+        row.appendChild(titleDiv);
+        row.appendChild(metaDiv);
+        list.appendChild(row);
+      }
+
+      section.appendChild(list);
+      injectedContainer.appendChild(section);
+    }
+
+    // Insert after status element
+    if (statusEl && statusEl.parentElement) {
+      statusEl.parentElement.insertBefore(injectedContainer, statusEl.nextSibling);
+    }
+
+    setStatus(`${matchedItems.length} artículos en "${tag}"`);
+    isTagFiltered = true;
+  };
+
+  // Filter by tag from URL parameter - renders ALL matching results
+  const filterByTag = async (tag: string) => {
+    const index = await loadIndex();
+    if (!index) return;
+
+    const tagLower = tag.toLowerCase();
+    const matched: IndexItem[] = [];
+    for (const item of index) {
+      const itemTags = Array.isArray(item.tags) ? item.tags : [];
+      if (itemTags.some((t) => t.toLowerCase() === tagLower)) {
+        matched.push(item);
+      }
+    }
+
+    if (matched.length === 0) {
+      setStatus(`No se encontraron artículos en "${tag}"`);
+      return;
+    }
+
+    // Sort by date descending
+    matched.sort((a, b) => {
+      const da = a.date ? new Date(a.date).getTime() : 0;
+      const db = b.date ? new Date(b.date).getTime() : 0;
+      return db - da;
+    });
+
+    renderTagResults(matched, tag);
+  };
+
   const applyFilter = async () => {
     if (!input) return;
     const q = (input.value || '').trim().toLowerCase();
     if (!q) {
+      if (isTagFiltered) {
+        // Check if there's still a tag param
+        const url = new URL(window.location.href);
+        const tag = url.searchParams.get('tag');
+        if (tag) {
+          void filterByTag(tag);
+          return;
+        }
+      }
+      showOriginalContent();
       showAll();
       syncSections(false);
       setStatus('');
       return;
+    }
+
+    // If we were showing tag results, restore original first
+    if (isTagFiltered) {
+      showOriginalContent();
     }
 
     const index = await loadIndex();
@@ -153,25 +326,32 @@ if (!searchRoot) {
 
     const totalMatches = matchedSlugs.size;
     if (totalMatches === 0) {
-      setStatus('未找到匹配内容');
+      setStatus('No se encontraron resultados');
       return;
     }
     if (visibleMatches === totalMatches) {
-      setStatus(`命中 ${totalMatches} 条`);
+      setStatus(`${totalMatches} resultados`);
       return;
     }
     if (visibleMatches === 0) {
-      setStatus(`共命中 ${totalMatches} 条（当前页无结果，可翻页继续查看）`);
+      setStatus(`${totalMatches} resultados en total (no hay en esta página, navegá a otras páginas)`);
       return;
     }
-    setStatus(`共命中 ${totalMatches} 条（当前页 ${visibleMatches} 条，可翻页查看更多）`);
+    setStatus(`${totalMatches} resultados en total (${visibleMatches} en esta página)`);
   };
 
   const resetFilter = () => {
     if (input) input.value = '';
+    showOriginalContent();
     showAll();
     syncSections(false);
     setStatus('');
+    // Clear tag from URL without reload
+    const url = new URL(window.location.href);
+    if (url.searchParams.has('tag')) {
+      url.searchParams.delete('tag');
+      window.history.replaceState({}, '', url.toString());
+    }
   };
 
   const closeSearch = () => {
@@ -219,4 +399,11 @@ if (!searchRoot) {
     if (input?.value.trim()) return;
     closeSearch();
   });
+
+  // On page load: check for ?tag= parameter and auto-filter
+  const urlParams = new URLSearchParams(window.location.search);
+  const tagParam = urlParams.get('tag');
+  if (tagParam) {
+    void filterByTag(tagParam);
+  }
 }

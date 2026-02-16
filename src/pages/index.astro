@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HeroImage from '../components/HeroImage.astro';
 import EntryListItem from '../components/EntryListItem.astro';
 import { getPublished, isReservedSlug } from '../lib/content';
 import { getListExcerpt } from '../utils/excerpt';
@@ -18,17 +17,9 @@ const latest = visibleEssays.slice(0, 12);
 ---
 
 <BaseLayout bodyClass="home">
-  <h1 class="sr-only">Astro Themes by Whono</h1>
-  <div class="hero">
-    <HeroImage isLCP />
-  </div>
+  <h1 class="sr-only">Juan Cruz Obaid</h1>
 
-  <div class="intro intro--serif">
-    <span class="intro__lead">这是一个开源写作主题与示例内容库:包含 随笔/essay、小记/memo、归档/archive 与 絮语/bits，使用与配置请见 README 。</span>
-    <span class="intro__more">更多文章请访问 <a href={withBase('/archive/')}>归档</a> 或 <a href={withBase('/essay/')}>随笔</a>。</span>
-  </div>
-
-  <h2 class="section-title section-title--index">索引</h2>
+  <h2 class="section-title section-title--index">Últimos artículos</h2>
 
   <div class="list">
     {latest.map((entry) => {

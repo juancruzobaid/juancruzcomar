@@ -23,7 +23,7 @@ const canonical = (hasSiteUrl && Astro.site)
 const ogImage = image
   ? ((hasSiteUrl && Astro.site) ? new URL(image, Astro.site).toString() : image)
   : null;
-const startYear = 2025;
+const startYear = 2022;
 const currentYear = new Date().getFullYear();
 const yearRange = currentYear > startYear ? `${startYear}-${currentYear}` : `${startYear}`;
 const base = import.meta.env.BASE_URL ?? '/';
@@ -31,7 +31,7 @@ const withBase = createWithBase(base);
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang="es">
   <head>
     <script is:inline>
       (() => {
@@ -64,14 +64,14 @@ const withBase = createWithBase(base);
     <slot name="head" />
   </head>
   <body class={bodyClass}>
-    <a class="skip-link" href="#content">跳到内容</a>
+    <a class="skip-link" href="#content">Ir al contenido</a>
     <div class="shell">
       <Sidebar siteTitle={brandTitle} />
       <div class="divider" aria-hidden="true"></div>
       <main id="content" class="content" tabindex="-1">
         <div class="content__inner">
           <slot />
-          <footer class="site-footer">© {yearRange} Whono · Theme Demo · by cxro</footer>
+          <footer class="site-footer">© {yearRange} Juan Cruz Obaid</footer>
         </div>
       </main>
     </div>
@@ -79,8 +79,8 @@ const withBase = createWithBase(base);
       <button
         type="button"
         class="icon-button float-action scroll-top"
-        aria-label="回到顶部"
-        title="回到顶部"
+        aria-label="Volver arriba"
+        title="Volver arriba"
         aria-hidden="true"
         tabindex="-1"
       >
@@ -134,12 +134,12 @@ const withBase = createWithBase(base);
           if (!copied) return;
 
           button.dataset.state = 'copied';
-          button.setAttribute('aria-label', '已复制');
-          button.setAttribute('title', '已复制');
+          button.setAttribute('aria-label', 'Copiado');
+          button.setAttribute('title', 'Copiado');
           window.setTimeout(() => {
             button.dataset.state = 'idle';
-            button.setAttribute('aria-label', '复制代码');
-            button.setAttribute('title', '复制代码');
+            button.setAttribute('aria-label', 'Copiar código');
+            button.setAttribute('title', 'Copiar código');
           }, 1200);
         });
       })();

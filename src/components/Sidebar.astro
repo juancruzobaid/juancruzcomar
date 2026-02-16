@@ -1,27 +1,45 @@
 ---
+import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
 import { createWithBase } from '../utils/format';
+import profile from '@/assets/profile.png';
 
-const { siteTitle = 'Whono' } = Astro.props;
+const { siteTitle = 'Juan Cruz Obaid' } = Astro.props;
 
 const pathname = Astro.url.pathname;
 const base = import.meta.env.BASE_URL ?? '/';
 const withBase = createWithBase(base);
 const homeHref = withBase('/');
 
-const nav = [
-  { label: '随笔', href: withBase('/essay/') },
-  { label: '絮语', href: withBase('/bits/') },
-  { label: '小记', href: withBase('/memo/') },
-  { label: '归档', href: withBase('/archive/') },
-  { label: '关于', href: withBase('/about/') }
+const mainNav = [
+  { label: 'Acerca de', href: withBase('/about/') }
 ];
 
-const quote = 'A minimal Astro theme\nfor essays, notes, and docs.\nDesigned for reading,\nopen-source.';
+const categories = [
+  { label: 'Desarrollo personal', href: withBase('/archive/?tag=Desarrollo+personal') },
+  { label: 'Desarrollo profesional', href: withBase('/archive/?tag=Desarrollo+profesional') },
+  { label: 'Desarrollo emprendedor', href: withBase('/archive/?tag=Desarrollo+emprendedor') },
+  { label: 'Desarrollo organizacional', href: withBase('/archive/?tag=Desarrollo+organizacional') },
+  { label: 'Productividad', href: withBase('/archive/?tag=Productividad') },
+];
+
+const quote = 'Finanzas, sistemas,\nproductividad y\ndesarrollo profesional.';
 ---
 
 <aside class="sidebar">
-  <a class="sidebar__title" href={homeHref} aria-label={`${siteTitle} 首页`}>{siteTitle}</a>
+  <a class="sidebar__avatar" href={homeHref} aria-label={`${siteTitle} - Inicio`}>
+    <Picture
+      src={profile}
+      alt="Juan Cruz Obaid"
+      widths={[96, 144, 192]}
+      sizes="96px"
+      formats={['avif', 'webp']}
+      loading="eager"
+      decoding="async"
+    />
+  </a>
+
+  <a class="sidebar__title" href={homeHref} aria-label={`${siteTitle} - Inicio`}>{siteTitle}</a>
 
   <div class="sidebar__quote">
     {quote.split('\n').map((line) => (
@@ -32,7 +50,7 @@ const quote = 'A minimal Astro theme\nfor essays, notes, and docs.\nDesigned for
   </div>
 
   <ul class="nav">
-    {nav.map((item) => {
+    {mainNav.map((item) => {
       const isActive = pathname === item.href || (item.href !== homeHref && pathname.startsWith(item.href));
       return (
         <li>
@@ -45,20 +63,40 @@ const quote = 'A minimal Astro theme\nfor essays, notes, and docs.\nDesigned for
     })}
   </ul>
 
+  <div class="sidebar__categories-label">Categorías</div>
+  <ul class="nav nav--categories">
+    {categories.map((item) => {
+      return (
+        <li>
+          <a href={item.href}>
+            <span>{item.label}</span>
+            <span class="dot" aria-hidden="true"></span>
+          </a>
+        </li>
+      );
+    })}
+    <li>
+      <a href={withBase('/archive/')}>
+        <span>Ver todo</span>
+        <span class="dot" aria-hidden="true"></span>
+      </a>
+    </li>
+  </ul>
+
   <div class="sidebar-actions">
     <button
       id="reader-toggle"
       class="icon-button reader-toggle"
       type="button"
-      aria-label="阅读模式"
+      aria-label="Modo lectura"
       aria-pressed="false"
-      title="阅读模式"
+      title="Modo lectura"
     >
       <Icon name="book-open" class="icon icon-book-open" />
       <Icon name="book-closed" class="icon icon-book-closed" />
     </button>
 
-    <a class="icon-button rss-link" href={withBase('/archive/rss.xml')} aria-label="RSS 订阅" title="RSS 订阅">
+    <a class="icon-button rss-link" href={withBase('/archive/rss.xml')} aria-label="Suscripción RSS" title="Suscripción RSS">
       <Icon name="rss" class="icon" />
     </a>
 
@@ -66,9 +104,9 @@ const quote = 'A minimal Astro theme\nfor essays, notes, and docs.\nDesigned for
       id="theme-toggle"
       class="icon-button theme-toggle"
       type="button"
-      aria-label="夜间模式"
+      aria-label="Modo oscuro"
       aria-pressed="false"
-      title="夜间模式"
+      title="Modo oscuro"
     >
       <Icon name="moon" class="icon icon-moon" />
       <Icon name="sun" class="icon icon-sun" />
@@ -76,3 +114,30 @@ const quote = 'A minimal Astro theme\nfor essays, notes, and docs.\nDesigned for
   </div>
 </aside>
 
+<style>
+  .sidebar__avatar {
+    display: block;
+    width: 96px;
+    height: 96px;
+    border-radius: 0;
+    overflow: hidden;
+    margin: 0 0 0.75rem auto;
+  }
+  .sidebar__avatar :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .sidebar__categories-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.5;
+    margin-top: 1rem;
+    margin-bottom: 0.25rem;
+    padding-left: 0.25rem;
+  }
+  .nav--categories {
+    font-size: 0.9em;
+  }
+</style>
