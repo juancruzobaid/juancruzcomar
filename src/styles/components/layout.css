@@ -14,8 +14,6 @@
 }
 
 .divider {
-  grid-column: 2;
-  grid-row: 1;
   background: var(--border);
   margin: 50px 0;
 }
@@ -29,7 +27,6 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 24px;
-  grid-column: 3;
   position: sticky;
   top: 0;
   height: 100vh;
@@ -105,14 +102,28 @@
     display: inline-flex;
     width: fit-content;
   }
+
+
+  .sidebar {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .divider {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .content {
+    grid-column: 1;
+    grid-row: 1;
+  }
 }
 
 /* ===============================
    内容区域
 ================================ */
 .content {
-  grid-column: 1;
-  grid-row: 1;
   padding: 56px var(--pad-x);
   min-height: 100vh;
   min-height: 100dvh;
