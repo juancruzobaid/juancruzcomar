@@ -552,7 +552,7 @@
 
 @media (max-width: 900px) {
   .sidebar-actions {
-    margin-left: auto;
+    margin-left: 0;
     gap: 4px;
   }
 }
