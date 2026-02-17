@@ -335,6 +335,11 @@
 
 @media (max-width: 900px) {
   .shell {
+
+  .nav--categories {
+    flex-direction: column;
+    align-items: flex-start;
+  }
     grid-template-columns: 1fr;
   }
 
