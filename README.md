@@ -1,281 +1,150 @@
-# astro-whono
+# juancruz.com.ar
 
-[中文](README.md) | [English](README.en.md)
+Personal blog built with [Astro](https://astro.build/) and deployed on [Cloudflare Pages](https://pages.cloudflare.com/). Live at [juancruz.com.ar](https://juancruz.com.ar).
 
-[![CI](https://img.shields.io/github/actions/workflow/status/cxro/astro-whono/ci.yml?style=flat&label=CI&labelColor=2E3440&color=A3BE8C&logo=githubactions&logoColor=ECEFF4)](https://github.com/cxro/astro-whono/actions/workflows/ci.yml)  [![Node](https://img.shields.io/badge/Node-%3E%3D22.12.0-81A1C1?style=flat&labelColor=2E3440&logo=nodedotjs&logoColor=ECEFF4)](https://github.com/cxro/astro-whono#%E7%8E%AF%E5%A2%83%E8%A6%81%E6%B1%82)  [![Astro](https://img.shields.io/github/package-json/dependency-version/cxro/astro-whono/astro?branch=main&style=flat&label=Astro&labelColor=2E3440&color=BC52EE&logo=astro&logoColor=ECEFF4)](https://docs.astro.build/)  [![License](https://img.shields.io/badge/License-MIT-4C566A?style=flat&labelColor=2E3440&logo=opensourceinitiative&logoColor=ECEFF4)](LICENSE)
+---
 
-一个极简双栏的 Astro 主题，用于个人写作与轻量内容发布。
+## About
 
-## 链接
+I'm Juan Cruz Obaid — an accountant and financial controller with 20+ years of experience, based in Argentina and working with US-based companies remotely. My focus is on growing service businesses that already have revenue but are losing time — and sometimes money — to manual financial processes, disconnected tools, and systems that don't talk to each other.
 
-- 在线演示：<https://astro.whono.me>
-- 仓库地址：<https://github.com/cxro/astro-whono>
+What makes me different from a traditional controller: I don't just identify the problem and hand it off to someone else. I redesign the process and build the system to replace it. Using AI and modern tech stacks, I've replaced spreadsheet workflows with automated pipelines, connected payroll and accounting platforms with custom integrations, and built internal tools that give business owners real visibility into their numbers without the back-and-forth.
 
+My background is in accounting and finance. My edge is being able to go from "this process is broken" to "here's the system that fixes it" — without a middleman. I work best with founders and CEOs of service companies in the $1M–$10M range who are serious about building a finance function that scales.
 
-## 预览
+The blog covers finance, productivity, professional development, and business management — written in Spanish, for professionals.
 
-<p align="center">
-  <img src="public/preview-light.png" width="49%" alt="浅色预览" />
-  <img src="public/preview-dark.png" width="49%" alt="深色预览" />
-</p>
+---
 
+## Tech Stack
 
-## 特性
+- **Framework:** Astro v4.x
+- **Theme base:** [astro-whono](https://github.com/cxro/astro-whono) by cxro
+- **Hosting:** Cloudflare Pages
+- **DNS/CDN:** Cloudflare
+- **Repository:** GitHub
+- **Font:** Inter (Google Fonts)
+- **Forms:** Tally.so
 
-- 双栏布局（侧栏导航 + 内容区）
-- 移动端适配
-- 内容集合：随笔 / 絮语 / 小记（归档为目录视图）
-- 絮语草稿生成器：/bits 页面一键生成 Markdown（复制/下载），支持多图与自动读取尺寸
-- RSS：聚合 + 分栏订阅
-- 浅色 / 深色模式 + 阅读模式
+---
 
+## What Was Changed from the Original Theme
 
-## 开始使用
+This repo is based on [astro-whono](https://github.com/cxro/astro-whono), a minimalist two-column Astro theme originally designed for Chinese-language content. The following changes were made to adapt it for this blog:
 
-### 环境要求
+### Full Spanish localization
+The original theme was entirely in Mandarin Chinese. All UI strings were translated to Spanish across components, layouts, scripts, and styles — including navigation, pagination, tooltips, code block toolbar, and the article layout (previous/next labels, publication date).
 
-- Node.js 22.12+（建议使用 `.nvmrc`）
+### Font replacement
+Chinese fonts (LXGW WenKai, Noto Serif SC) were replaced with **Inter** (Google Fonts). All `@font-face` declarations for Chinese typefaces were removed from `global.css`, and `font-family` references throughout the CSS were replaced with `inherit` or the Inter stack.
 
+### Sidebar moved to the right
+On desktop, the sidebar was repositioned from the left to the right side using CSS Grid (`layout.css`), with explicit `grid-column` assignments inside the desktop media query. The sidebar content (profile photo, name, navigation) is left-aligned.
 
-### 快速开始
+### Profile photo in sidebar
+A square profile photo was added to the sidebar above the site name. The original hero image on the homepage was removed. Implemented using Astro's `<Picture>` component in `Sidebar.astro`.
+
+### Mobile layout
+On mobile (max-width: 900px), the sidebar collapses into a horizontal header row with the photo and name side by side, followed by a vertical list of categories aligned to the left. The "CATEGORIES" label is hidden on mobile. Grid column/row assignments are scoped to desktop only.
+
+### Category filter rewrite
+The original theme's archive page paginates posts in batches. Clicking a category only filtered the posts visible on the current page — if all posts for a given category fell outside the current page, the result appeared empty.
+
+`entry-search.ts` was rewritten to: detect a `?tag=` URL parameter, load the full post index from `/archive/index.json`, filter all matching posts regardless of pagination, hide the paginated content, and inject a new grouped-by-year results container. Clearing the filter restores the original paginated view.
+
+### About page
+GitHub and email icons were removed. Two Tally.so contact links were added ("Hire me" and "Send a message"). Chinese `font-family` overrides in the about page CSS were replaced.
+
+### Removed unused sections
+The `bits/` (microblog) and `memo/` (diary) sections from the original theme are not used. A `.gitkeep` was added to `bits/` to prevent Astro's glob-loader warning.
+
+### Removed inherited CI workflow
+The original theme included a GitHub Actions workflow (`ci.yml`) that referenced demo files no longer present. It was removed. Deployment is handled entirely by Cloudflare Pages.
+
+### Ghost CMS migration
+300 posts were migrated from a Ghost CMS export (JSON) using a custom Python script (`reconvert_whono.py`) that converted HTML content to Markdown, generated Astro-compatible frontmatter, and consolidated 12 original tags into 5 categories.
+
+---
+
+## Content Categories
+
+- Desarrollo personal
+- Desarrollo profesional
+- Desarrollo emprendedor
+- Desarrollo organizacional
+- Productividad
+
+---
+
+## Project Structure
+
+```
+src/
+├── assets/
+│   └── profile.png
+├── components/
+│   ├── Sidebar.astro
+│   ├── EssayCard.astro
+│   └── Lightbox.astro
+├── content/
+│   └── essay/          # 300 Markdown posts
+├── layouts/
+│   ├── BaseLayout.astro
+│   └── ArticleLayout.astro
+├── pages/
+│   ├── index.astro
+│   ├── about/
+│   └── archive/
+├── scripts/
+│   ├── entry-search.ts
+│   └── sidebar-theme.ts
+└── styles/
+    ├── global.css
+    └── components/
+        ├── layout.css
+        ├── prose.css
+        ├── lists.css
+        └── code-block.css
+site.config.mjs
+astro.config.mjs
+```
+
+---
+
+## Local Development
 
 ```bash
-npm i
-# 可重复安装（推荐 CI/排障时使用）
-# npm ci
+npm install
 npm run dev
-npm run build && npm run preview
 ```
 
-<details>
-  <summary>Windows（PowerShell）提示</summary>
-
-如遇执行策略拦截 `npm.ps1`，可用：
-
-- `cmd /c npm run ...`
-- 或改用 Git Bash / WSL
-</details>
-
-
-### 常用命令
-
-- `npm run check`
-- `npm run ci`
-- `npm run audit:prod`
-- `npm run new:bit`
-- `npm run font:build`
-
-
-## 部署
-
-### 一键部署
-
-[![Deploy to Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?style=flat&logo=vercel&logoColor=white)](https://vercel.com/new/clone?repository-url=https://github.com/cxro/astro-whono)&nbsp;&nbsp;[![Deploy to Netlify](https://img.shields.io/badge/Deploy-Netlify-00C7B7?style=flat&logo=netlify&logoColor=white)](https://app.netlify.com/start/deploy?repository=https://github.com/cxro/astro-whono)&nbsp;&nbsp;[![Deploy to Cloudflare Pages](https://img.shields.io/badge/Deploy-Cloudflare%20Pages-F38020?style=flat&logo=cloudflare&logoColor=white)](https://dash.cloudflare.com/?to=/:account/workers-and-pages)
-
-> 建议在生产环境设置：SITE_URL=https://你的域名（不要以 / 结尾）。
-> 未设置时会使用占位地址，页面可访问，但分享与收录相关链接可能不完整。
-
-<details>
-  <summary><strong>Cloudflare Pages 部署（手动导入仓库）</strong></summary>
-
-**构建设置**
-- Framework preset：Astro
-- Build command：`npm run build`
-- Output directory：`dist`
-
-**Node.js 版本（通常不用填）**
-- 本项目已提供 `.nvmrc`，Cloudflare Pages 会自动读取。
-- 如需手动指定，可在 Pages 的环境变量里设置：`NODE_VERSION=22.22.0`
-
-**环境变量（强烈推荐：生产环境一定要设）**
-- 在 Pages 项目 → Settings → Environment variables 添加：`SITE_URL=https://你的域名`（例如 `https://astro.whono.me`，不要以 `/` 结尾）
-
-**为什么要设 `SITE_URL`？**
-- Astro 会用它生成 canonical、Open Graph 的 `og:url`、RSS 链接、sitemap 等“必须是完整网址”的内容；不设置时，站点也能部署，但这些链接可能变成相对地址或占位域名，影响分享预览和搜索引擎收录。
-
-**关于 sitemap / robots**
-- 只有设置了 `SITE_URL`，才会生成 sitemap，并且 `/robots.txt` 才会输出 `Sitemap:` 行（避免指向错误域名）。
-
-</details>
-
-<details>
-<summary><strong>部署后检查</strong></summary>
-
-- 首页 / 列表 / 详情页可访问
-- RSS 可访问（`/rss.xml` 及分栏 RSS）
-- 设置 `SITE_URL` 后：canonical / `og:url` 指向你的域名
-- Network 不再请求演示域名资源
-
-</details>
-
-
-## 配置与入口
-
-### 项目入口
-
-- 站点配置：`site.config.mjs`
-- 内容集合：`src/content.config.ts`
-- 样式入口：`src/styles/global.css`
-
-
-## 内容与写作
-
-### 内容与路由
-
-内容集合（Content Collections）：
-- 随笔：位于 `src/content/essay` 目录
-- 絮语：位于 `src/content/bits` 目录
-- 小记：位于 `src/content/memo/index.md`
-- 归档：由随笔集合按 `archive` 字段生成目录视图
-
-主要路由：
-- 列表页：`/archive/`、`/essay/`、`/bits/`、`/memo/`、`/about/`
-- 详情页：`/archive/[...slug]`（唯一入口）
-
-
-### 核心字段（Frontmatter）
-
-随笔：
-```yaml
-title: My Post
-date: 2026-01-01
-draft: false        # 草稿：上线后不会出现在列表/RSS（本地预览可见，默认是 false，可省略）
-archive: true       # 归档开关：false 不进 /archive 与 /archive/rss.xml（默认 true，详情与 /essay 仍可见，可省略）
-slug: optional      # 自定义 URL slug（默认用文件名）
-badge: optional     # 列表徽标；未填时列表显示“随笔”
-```
-
-絮语（bits）：
-```yaml
-date: 2026-01-01T12:00:00+08:00 # 示例；生成器按本地时区输出
-tags:                           # 可选标签（默认空数组，可省略）
-  - loc:深圳                    # 地点标签写法：loc:<地点>，仅展示第一个
-  - 阅读
-images:                         # 可选：多图（自动读取图片尺寸，用于减少页面跳动 CLS）
-  - src: bits/demo-01.webp      # 支持相对路径 bits/... 或绝对 URL https://...
-    width: 800
-    height: 800
-# draft: true   # 可选：草稿；`dev` 可见，`build/preview` 与线上默认不显示
-```
-
-作者信息（仅 /bits/ 页面）：
-
-- 默认作者与头像配置在 `site.config.mjs`：`site.author` / `site.authorAvatar`
-- `authorAvatar` 仅写相对路径（不带 `public/`、不带前导 `/`），例如：`author/avatar.webp`
-- 单条 bits 可在 frontmatter 用 `author` 覆盖：
-
-```yaml
-author:
-  name: Alice
-  avatar: author/alice.webp
-```
-
-- 头像图片缺失或加载失败时，会自动回退到首字母头像
-
-
-### 摘要与描述（description）
-
-- 列表摘要默认从正文生成（清洗后截断）
-- 可用 `<!-- more -->` 指定摘要截取位置
-- `description` 仅用于 SEO/OG（meta description），不影响列表摘要
-
-
-### 写作约定（内容块）
-
-- Callout：推荐语法糖 `:::note[title] ... :::`（note / tip / info / warning）；HTML 方式使用 `.callout-title`，隐藏图标用 `data-icon="none"`
-- Figure：`figure > (img|picture) + figcaption?`
-- Gallery：`ul.gallery > li > figure > (img|picture) + figcaption?`（可选 cols-2/cols-3）
-- Quote：标准 `blockquote`，可选 `cite` 标注来源
-- Pullquote：`blockquote.pullquote`
-- Code Block：构建时增强工具栏/复制按钮/行号（作者无需额外写法）
-
-Callout 示例：
-
-```md
-:::note[Note]
-这里是正文……
-:::
-```
-
-HTML 示例：
-
-```html
-<div class="callout note">
-  <p class="callout-title" data-icon="none">Note</p>
-  <p>这里是正文……</p>
-</div>
-```
-
-
-## 字体与许可
-
-本主题使用两套字体排版（自托管 + 子集化）：
-- Noto Serif SC（400 / 600）
-- LXGW WenKai Lite（Regular）
-
-仓库提交的是子集化后的 WOFF2 字体（latin / cjk-common / cjk-ext 三段，`unicode-range` 按需加载），因此 **clone 即用**。
-子集字符集由仓库文本 + `tools/charset-base.txt`（3500 常用字）共同生成，用来降低缺字概率。
-
-重新生成字体子集：
-1. 准备源字体放入 `tools/fonts-src/`
-2. 运行 `npm run font:build`
-3. 若出现缺字，将缺失字符补到 `tools/charset-common.txt` 后重跑
-
-<details>
-  <summary>字体文件清单（子集 + 源字体）</summary>
-
-子集文件（仓库内）：
-- `public/fonts/lxgw-wenkai-lite-latin.woff2`
-- `public/fonts/lxgw-wenkai-lite-cjk-common.woff2`
-- `public/fonts/lxgw-wenkai-lite-cjk-ext.woff2`
-- `public/fonts/noto-serif-sc-400-latin.woff2`
-- `public/fonts/noto-serif-sc-400-cjk-common.woff2`
-- `public/fonts/noto-serif-sc-400-cjk-ext.woff2`
-- `public/fonts/noto-serif-sc-600-latin.woff2`
-- `public/fonts/noto-serif-sc-600-cjk-common.woff2`
-- `public/fonts/noto-serif-sc-600-cjk-ext.woff2`
-
-源字体（不入库）：
-- `tools/fonts-src/LXGWWenKaiLite-Regular.woff2`
-- `tools/fonts-src/NotoSerifSC-Regular.ttf`
-- `tools/fonts-src/NotoSerifSC-SemiBold.ttf`
-</details>
-
-字体许可：SIL Open Font License 1.1（见 `public/fonts/OFL-LXGW-WenKai-Lite.txt` 与 `public/fonts/OFL-NotoSerifSC.txt`）。
-
-
-## RSS
-
-- `/rss.xml`（聚合）
-- `/archive/rss.xml`
-- `/essay/rss.xml`
-
-部署时建议设置 `SITE_URL`（影响 RSS/OG/canonical 的绝对链接）。
-
-
-## 贡献
-
-欢迎创建 Issue 来报告问题或提出想法。
-欢迎提交 Pull Request 参与开发，建议从 feature/* 分支发起。
-
-### Fork 同步上游
+Build:
 
 ```bash
-git remote add upstream https://github.com/cxro/astro-whono.git
-git fetch upstream --tags
-git checkout main
-git merge upstream/main
-git push origin main --tags
+npm run build
+npm run preview
 ```
 
+---
 
-## 致谢
+## Deployment
 
-- 感谢 [elizen/elizen-blog](https://github.com/elizen/elizen-blog)，这是本主题设计的起点，其风格源自Hugo 主题  [yihui/hugo-ivy](https://github.com/yihui/hugo-ivy)
+Deployed via Cloudflare Pages. Every push to `main` triggers an automatic build.
 
+Required environment variables in Cloudflare Pages:
 
-## 许可证
+```
+SITE_URL=https://juancruz.com.ar
+NODE_VERSION=22
+```
 
-License：MIT
+Build settings:
+- **Framework preset:** Astro
+- **Build command:** `npm run build`
+- **Output directory:** `dist`
 
+---
 
+## License
+
+MIT
