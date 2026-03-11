@@ -1,12 +1,12 @@
 ---
 title: "La última vez que programé, no existía Google"
-badge: Productividad
-tags: ["inteligencia artificial", "automatización", "productividad", "programación"]
 date: 2026-03-11
+description: "Volví a programar después de 20 años. No porque aprendí de nuevo, sino porque ahora tengo con quién pensar mientras construyo."
+badge: "Productividad"
+tags:
+  - "Productividad"
 archive: true
 ---
-
-# La última vez que programé, no existía Google
 
 La última vez que escribí código de verdad tenía 20 años y cursaba la carrera. Fue antes de que existiera Google. Antes de Stack Overflow. Antes de que hubiera alguien a quien preguntarle algo en internet.
 
