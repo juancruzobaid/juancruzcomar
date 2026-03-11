@@ -1,4 +1,5 @@
 ---
+title: "La última vez que programé, no existía Google"
 badge: Productividad
 tags: ["inteligencia artificial", "automatización", "productividad", "programación"]
 date: 2026-03-11
