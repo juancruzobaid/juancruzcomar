@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck (astro check)
+        run: npm run check
+
+      - name: Build
+        run: npm run build
+
+      # TODO: Los scripts check:callout, check:codeblock y check:gallery (incluidos en `npm run ci`)
+      # fallan de forma preexistente en main porque buscan `dist/archive/markdown-guide/index.html`
+      # del template original `astro-whono`, que no existe en este sitio. Re-habilitarlos o
+      # reemplazarlos cuando apunten a contenido real del repo.
