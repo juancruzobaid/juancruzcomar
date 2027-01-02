@@ -31,8 +31,6 @@ if (searchRoot) {
     ? Array.from(document.querySelectorAll<HTMLElement>(sectionSelector))
     : [];
 
-  // Store reference to the container that holds the archive sections
-
   // Store original pagination
   const pagination = document.querySelector<HTMLElement>('.pagination');
 

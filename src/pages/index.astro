@@ -1,18 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EntryListItem from '../components/EntryListItem.astro';
-import { getPublished, isReservedSlug } from '../lib/content';
+import { createWithBase, getEssaySlug, getVisibleEssays } from '../lib/content';
 import { getListExcerpt } from '../utils/excerpt';
-import { createWithBase } from '../utils/format';
 
 const base = import.meta.env.BASE_URL ?? '/';
 const withBase = createWithBase(base);
 
-const essays = await getPublished('essay', {
-  orderBy: (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
-});
-
-const visibleEssays = essays.filter((entry) => !isReservedSlug(entry.data.slug ?? entry.id));
+const visibleEssays = await getVisibleEssays();
 const latest = visibleEssays.slice(0, 12);
 ---
 
@@ -23,7 +18,7 @@ const latest = visibleEssays.slice(0, 12);
 
   <div class="list">
     {latest.map((entry) => {
-      const slug = entry.data.slug ?? entry.id;
+      const slug = getEssaySlug(entry);
       const href = withBase(`/archive/${slug}/`);
       const tag = entry.data.tags?.[0];
       return (

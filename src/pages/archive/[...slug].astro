@@ -1,28 +1,24 @@
 ---
 import { render } from 'astro:content';
-import { getPublished, isReservedSlug } from '../../lib/content';
+import { createWithBase, getEssaySlug, getVisibleEssays } from '../../lib/content';
 import ArticleLayout from '../../layouts/ArticleLayout.astro';
-import { createWithBase } from '../../utils/format';
 
 export async function getStaticPaths() {
   const base = import.meta.env.BASE_URL ?? '/';
   const withBase = createWithBase(base);
-  const essays = await getPublished('essay', {
-    orderBy: (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
-  });
-  const archiveEssays = essays.filter((entry) => !isReservedSlug(entry.data.slug ?? entry.id));
+  const archiveEssays = await getVisibleEssays();
   return archiveEssays.map((entry, index) => {
     const prevEntry = archiveEssays.at(index - 1);
     const nextEntry = archiveEssays.at(index + 1);
     return {
-      params: { slug: entry.data.slug ?? entry.id },
+      params: { slug: getEssaySlug(entry) },
       props: {
         entry,
         prev: prevEntry
-          ? { href: withBase(`/archive/${prevEntry.data.slug ?? prevEntry.id}/`), title: prevEntry.data.title }
+          ? { href: withBase(`/archive/${getEssaySlug(prevEntry)}/`), title: prevEntry.data.title }
           : null,
         next: nextEntry
-          ? { href: withBase(`/archive/${nextEntry.data.slug ?? nextEntry.id}/`), title: nextEntry.data.title }
+          ? { href: withBase(`/archive/${getEssaySlug(nextEntry)}/`), title: nextEntry.data.title }
           : null
       }
     };

@@ -48,7 +48,7 @@ export const getEssaySlug = (entry: EssayEntry) => entry.data.slug ?? entry.id;
 
 const orderByEssayDate = (a: EssayEntry, b: EssayEntry) => b.data.date.valueOf() - a.data.date.valueOf();
 
-export async function getSortedEssays() {
+async function getSortedEssays() {
   return getPublished('essay', {
     orderBy: orderByEssayDate
   });

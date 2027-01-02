@@ -1,14 +1,10 @@
 ---
-import { getPublished, isReservedSlug } from '../../lib/content';
-
+import { getEssaySlug, getVisibleEssays } from '../../lib/content';
 
 export async function getStaticPaths() {
-  const essays = await getPublished('essay', {
-    orderBy: (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
-  });
-  const visibleEssays = essays.filter((entry) => !isReservedSlug(entry.data.slug ?? entry.id));
+  const visibleEssays = await getVisibleEssays();
   return visibleEssays.map((entry) => {
-    const slug = entry.data.slug ?? entry.id;
+    const slug = getEssaySlug(entry);
     return {
       params: { slug },
       props: { slug }
