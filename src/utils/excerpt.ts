@@ -1,6 +1,6 @@
 const MORE_REGEX = /<!--\s*more\s*-->/i;
 
-export function splitMore(md: string): string {
+function splitMore(md: string): string {
   if (!md) return '';
   const match = md.match(MORE_REGEX);
   if (!match) return md;
@@ -29,7 +29,7 @@ export function cleanMarkdownToText(md: string): string {
   return text;
 }
 
-export function excerptFromMarkdown(md: string, maxChars = 120): string {
+function excerptFromMarkdown(md: string, maxChars = 120): string {
   const sliced = splitMore(md);
   const cleaned = cleanMarkdownToText(sliced);
   if (!cleaned) return '';
